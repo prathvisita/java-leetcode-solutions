@@ -1,12 +1,8 @@
 # Write your MySQL query statement below
-WITH RankedScores AS (
-    SELECT 
-        id,
-        score,
-        DENSE_RANK() OVER (ORDER BY score Desc) AS `rank`
-    FROM Scores
+with rankscore as(
+    select
+    id,score,
+    Dense_Rank() over(order by score desc) as `rank`
+    from scores
 )
-SELECT 
-    score,
-    `rank`
-FROM RankedScores;
+select score,`rank` from rankscore
