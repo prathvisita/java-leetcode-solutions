@@ -3,7 +3,7 @@ class Solution {
         int n=height.length-1;
         int i=0;
         int j=n;
-        int maxArea=Integer.MIN_VALUE;
+        int maxArea=0;
         while(i<j){
             maxArea=Math.max(maxArea,Math.min(height[j],height[i])*(j-i));
            if(height[i]<height[j]) {
